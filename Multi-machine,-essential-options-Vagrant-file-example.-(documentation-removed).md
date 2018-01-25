@@ -1,0 +1,31 @@
+```ruby
+nodes = [
+  { hostname: 'VM-multi1', box: 'hashicorp/precise64' },
+  { hostname: 'VM-multi2', box: 'hashicorp/precise64' }
+]
+
+Vagrant.configure("2") do |config|
+  nodes.each do |node|
+    config.vm.define node[:hostname] do |node_config|
+      node_config.vm.hostname = node[:hostname]
+      node_config.vm.box = node[:box]
+      node_config.vm.synced_folder('.', '/Vagrantfiles', type: 'rsync')
+    end
+  end
+
+  config.vm.provider :vmware_esxi do |esxi|
+    #
+    #   Provider settings
+    #
+    esxi.esxi_hostname = "esxi"
+    esxi.esxi_username = "root"
+    esxi.esxi_password = "file:"
+    #esxi.esxi_hostport = 22
+    #esxi.virtual_network = "vmnet_example"
+    #esxi.vm_disk_store = "DS_001"
+    #esxi.memsize = "2048"
+    #esxi.numvcpus = "2"
+    #esxi.resource_pool = "/Vagrant"
+  end
+end
+```
