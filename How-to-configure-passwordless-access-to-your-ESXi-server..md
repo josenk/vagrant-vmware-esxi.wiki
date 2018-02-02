@@ -1,4 +1,4 @@
-# How to configure password-less access to your ESXi server.
+# How to configure passwordless access to your ESXi server.
 
 ```
     esxi.esxi_password = 'prompt:'
