@@ -7,6 +7,8 @@
 
 [Vagrantfile Example: Multi Machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-example:--Multi-machine,-essential-options-only.-(documentation-removed))
 
+[https://github.com/josenk/vagrant-vmware-esxi/wiki/VMware-ESXi-6.5-guestOS-types.](ESXi-6.5 guestOS types)
+
 [Debugging the vagrant-vmware-esxi provider](https://github.com/josenk/vagrant-vmware-esxi/wiki/Debugging-the-plugin)
 
 ***
