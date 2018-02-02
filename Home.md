@@ -1,9 +1,14 @@
 ## Documentation moving here soon...
 
 ***
+[Passwordless access to your ESXi Server](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-configure-password-less-access-to-your-ESXi-server.)
+
+[Vagrantfile Example: Single machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-examle:-Single-Machine,-fully-documented.)
+
+[Vagrantfile Example: Multi Machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-example:--Multi-machine,-essential-options-only.-(documentation-removed))
+
 
 ## Requirements explained.
-## How to configure password-less access to your ESXi server.
 ## How to select your Disk Storage.
 ## How networking works and how to configure it.
 ## VMware tools & open-vm-tools.
@@ -11,6 +16,3 @@
 ## Debugging in the provider.
 ## Packaging your own box.
 
-[Vagrantfile Example: Single machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-examle:-Single-Machine,-fully-documented.)
-
-[Vagrantfile example: Multi Machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-example:--Multi-machine,-essential-options-only.-(documentation-removed))
