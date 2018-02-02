@@ -1,7 +1,7 @@
 ## Documentation moving here soon...
 
 ***
-[Passwordless access to your ESXi Server](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-configure-password-less-access-to-your-ESXi-server.)
+[Configure esxi password / passwordless access to your esxi host.](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-configure-passwordless-access-to-your-ESXi-server.)
 
 [Vagrantfile Example: Single machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-examle:-Single-Machine,-fully-documented.)
 
