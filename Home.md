@@ -11,6 +11,8 @@
 
 [Debugging the vagrant-vmware-esxi provider](https://github.com/josenk/vagrant-vmware-esxi/wiki/Debugging-the-plugin)
 
+[Upgrading from vagrant-vmware-esxi 1.x.x](https://github.com/josenk/vagrant-vmware-esxi/wiki/Upgrading-from-vagrant-vmware-esxi-1.x.x)
+
 ***
 ## More documentation moving here soon...
 ## Requirements explained.
