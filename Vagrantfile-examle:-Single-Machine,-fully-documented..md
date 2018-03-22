@@ -7,7 +7,7 @@ Vagrant.configure('2') do |config|
   #    https://www.vmware.com/support/developer/ovf/
   #
   #    If your box is stuck at 'Powered On', then most likely
-  #    the system doesn't have the vmware tools installed.
+  #    the box/vm doesn't have the vmware tools installed.
   #
   # Here are some of the MANY examples....
   config.vm.box = 'generic/centos7'
@@ -28,13 +28,17 @@ Vagrant.configure('2') do |config|
   config.vm.synced_folder('.', '/vagrant', type: 'rsync')
   config.vm.synced_folder('.', '/vagrant', type: 'nfs', disabled: true)
 
-  #  Vagrant can set a static IP for the additional network interfaces.  Use
-  #  public_network or private_network to manually set a static IP and
-  #  netmask.  ESXi doesn't use the concept of public or private networks so
-  #  both are valid here.   'bridge' will be ignored.  Netmask is optional if
-  #  you are using standard Class A/B/C networks. The primary network
-  #  interface is considered the management interface and cannot be changed,
-  #  so you can specify 3 entries here!
+  #  Vagrant can configure additional network interfaces using a static IP or
+  #  DHCP. Use public_network or private_network to manually set a static IP and
+  #  optionally netmask.  ESXi doesn't use the concept of public or private
+  #  networks so both are valid here.  'bridge' is not supported and will be ignored.
+  #  Netmask is optional if you are using standard Class A/B/C networks.  The primary
+  #  network interface is considered the "vagrant management" interface and cannot be
+  #  changed and this plugin supports 4 NICS, so you can specify 3 entries here!
+  #
+  #  https://www.vagrantup.com/docs/networking/public_network.html
+  #  https://www.vagrantup.com/docs/networking/private_network.html
+  #
   #    *** Invalid settings could cause 'vagrant up' to fail ***
   #config.vm.network 'private_network', ip: '192.168.10.170', netmask: '255.255.255.0'
   #config.vm.network 'private_network', ip: '192.168.11.170'
@@ -100,8 +104,8 @@ Vagrant.configure('2') do |config|
     #    Default port 22.
     #esxi.esxi_hostport = 22
 
-    #  HIGHLY RECOMMENDED!  Virtual Network
-    #    You should specify a Virtual Network!  If it's not specified, the
+    #  HIGHLY RECOMMENDED!  ESXi Virtual Network
+    #    You should specify an ESXi Virtual Network!  If it's not specified, the
     #    default is to use the first found.  You can specify up to 4 virtual
     #    networks using an array format.  Note that Vagrant only looks at the
     #    first interface for a valid IP address.  BTW: This does not configure
@@ -109,7 +113,7 @@ Vagrant.configure('2') do |config|
     #    each network interface in your VM.  For most OS's DHCP is the default,
     #    so, you will need a DHCP server for each virtual network.  To set a
     #    static IP, see above 'config.vm.network'.
-    #esxi.esxi_virtual_network = ['vmnet1','vmnet2','vmnet3','vmnet4']
+    #esxi.esxi_virtual_network = ['VM Network','VM Network2','VM Network3','VM Network4']
 
     #  OPTIONAL.  Specify a Disk Store
     #    If it's not specified, the Default is to use the least used Disk Store.
@@ -170,7 +174,7 @@ Vagrant.configure('2') do |config|
     #esxi.guest_disk_type = 'thick'
 
     #  OPTIONAL.  Create additional storage for guests.
-    #    You can specify an array of upto 14 virtual disk sizes (in GB) that you
+    #    You can specify an array of up to 14 virtual disk sizes (in GB) that you
     #    would like the provider to create once the guest has been created.  The
     #    virtual disks will be created and added to the guest, however you must
     #    provision it.  The disks can be used for lvm, partitioned, raw disk
