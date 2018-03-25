@@ -13,6 +13,7 @@
 
 [Upgrading from vagrant-vmware-esxi 1.x.x](https://github.com/josenk/vagrant-vmware-esxi/wiki/Upgrading-from-vagrant-vmware-esxi-1.x.x)
 
+[How to configure a static IP on the primary interface.](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-configure-a-static-IP-on-the-primary-interface.)
 ***
 ## More documentation moving here soon...
 ## Requirements explained.
