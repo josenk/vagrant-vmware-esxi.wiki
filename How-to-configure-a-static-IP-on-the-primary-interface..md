@@ -1,7 +1,14 @@
 # How to configure a static IP on the primary interface.
+I've been getting so many requests & inquiries about this that I decided to write a little wiki page.   
 
-I've been getting so many requests & inquiries about this that I decided to write a little wiki page.   First, lets get some things cleared...
+## Method 1:
+  This works for all types of systems and would be the most supported way!
 
+  Set a static MAC address for the primary interface.  Use the Vagrantfile option: esxi.guest_mac_address = ["00:50:56:XX:XX:XX"]
+  Reserve a fixed IP address for that MAC address on your DHCP server.  The VM will boot using DHCP, but will always have the same fixed IP.  If your a bit paranoid and your vagrant VM's are not always up, you may want to set a very long reservation.
+
+
+## Method 2:
 1) THIS IS NOT SUPPORTED.   Vagrant doesn't support you modifying the primary interface.  Therefore, the provider plugins do not support modifying the primary interface!
 
 2) This is only an example to show how it can be done.  nmcli doesn't exist on Ubuntu.  I provide this example for Centos7 which uses nmcli.  This should work for RHEL and Fedora.  You mileage will vary.
@@ -60,4 +67,11 @@ Bring up the VM, then use "vagrant reload" to reboot the VM.
 $ vagrant up --provider vmware_esxi
 $ vagrant reload
 ```
-   
+
+
+## Debugging
+  Use these Vagrantfile options to help you out...
+```
+  esxi.local_use_ip_cache = 'False'
+  esxi.debug = 'true ip'
+```
