@@ -1,4 +1,7 @@
 ```ruby
+#
+#  Single Machine, fully documented Vagrant file.
+#
 Vagrant.configure('2') do |config|
 
   #  Box, Select any box created for VMware that is compatible with
@@ -7,7 +10,7 @@ Vagrant.configure('2') do |config|
   #    https://www.vmware.com/support/developer/ovf/
   #
   #    If your box is stuck at 'Powered On', then most likely
-  #    the box/vm doesn't have the vmware tools installed.
+  #    the system doesn't have the vmware tools installed.
   #
   # Here are some of the MANY examples....
   config.vm.box = 'generic/centos7'
@@ -28,17 +31,13 @@ Vagrant.configure('2') do |config|
   config.vm.synced_folder('.', '/vagrant', type: 'rsync')
   config.vm.synced_folder('.', '/vagrant', type: 'nfs', disabled: true)
 
-  #  Vagrant can configure additional network interfaces using a static IP or
-  #  DHCP. Use public_network or private_network to manually set a static IP and
-  #  optionally netmask.  ESXi doesn't use the concept of public or private
-  #  networks so both are valid here.  'bridge' is not supported and will be ignored.
-  #  Netmask is optional if you are using standard Class A/B/C networks.  The primary
-  #  network interface is considered the "vagrant management" interface and cannot be
-  #  changed and this plugin supports 4 NICS, so you can specify 3 entries here!
-  #
-  #  https://www.vagrantup.com/docs/networking/public_network.html
-  #  https://www.vagrantup.com/docs/networking/private_network.html
-  #
+  #  Vagrant can set a static IP for the additional network interfaces.  Use
+  #  public_network or private_network to manually set a static IP and
+  #  netmask.  ESXi doesn't use the concept of public or private networks so
+  #  both are valid here.   'bridge' will be ignored.  Netmask is optional if
+  #  you are using standard Class A/B/C networks. The primary network
+  #  interface is considered the management interface and cannot be changed,
+  #  so you can specify 3 entries here!
   #    *** Invalid settings could cause 'vagrant up' to fail ***
   #config.vm.network 'private_network', ip: '192.168.10.170', netmask: '255.255.255.0'
   #config.vm.network 'private_network', ip: '192.168.11.170'
@@ -104,8 +103,8 @@ Vagrant.configure('2') do |config|
     #    Default port 22.
     #esxi.esxi_hostport = 22
 
-    #  HIGHLY RECOMMENDED!  ESXi Virtual Network
-    #    You should specify an ESXi Virtual Network!  If it's not specified, the
+    #  HIGHLY RECOMMENDED!  Virtual Network
+    #    You should specify a Virtual Network!  If it's not specified, the
     #    default is to use the first found.  You can specify up to 4 virtual
     #    networks using an array format.  Note that Vagrant only looks at the
     #    first interface for a valid IP address.  BTW: This does not configure
@@ -113,7 +112,7 @@ Vagrant.configure('2') do |config|
     #    each network interface in your VM.  For most OS's DHCP is the default,
     #    so, you will need a DHCP server for each virtual network.  To set a
     #    static IP, see above 'config.vm.network'.
-    #esxi.esxi_virtual_network = ['VM Network','VM Network2','VM Network3','VM Network4']
+    #esxi.esxi_virtual_network = ['vmnet1','vmnet2','vmnet3','vmnet4']
 
     #  OPTIONAL.  Specify a Disk Store
     #    If it's not specified, the Default is to use the least used Disk Store.
@@ -128,6 +127,14 @@ Vagrant.configure('2') do |config|
     #     Vagrant will NOT create a Resource pool it for you.
     #esxi.esxi_resource_pool = '/Vagrant'
 
+    #  Optional. Specify a VM to clone instead of uploading a box.
+    #    Vagrant can use any stopped VM as the source 'box'.   The VM must be
+    #    registered, stopped and must have the vagrant insecure ssh key installed.
+    #    If the VM is stored in a resource pool, it must be specified.  If this
+    #    option is specified, config.vm.box should be set to a dummy box.
+    #    See wiki: https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-clone_from_vm.
+    #esxi.clone_from_vm = 'resource_pool/source_vm'
+
     #  OPTIONAL.  Guest VM name to use.
     #    The Default will be automatically generated.  It will be based on
     #    the guest_name_prefix (see below), your hostname & username and path.
@@ -136,6 +143,9 @@ Vagrant.configure('2') do |config|
 
     #  OPTIONAL.  When automatically naming VMs, use this prifix.
     #esxi.guest_name_prefix = 'V-'
+
+    #  OPTIONAL.  Set the guest username login.  The default is 'vagrant'.
+    #esxi.guest_username = 'vagrant'
 
     #  OPTIONAL.  Memory size override
     #    The default is to use the memory size specified in the
@@ -146,6 +156,19 @@ Vagrant.configure('2') do |config|
     #    The default is to use the number of virtual cpus specified
     #     in the vmx file, however you can specify a new value here.
     #esxi.guest_numvcpus = '2'
+
+    #  OPTIONAL. Specify a disk type.
+    #    If unspecified, it will be set to 'thin'.  Otherwise, you can set to
+    #    'thin', 'thick', or 'eagerzeroedthick'
+    #esxi.guest_disk_type = 'thick'
+
+    #  OPTIONAL.  Create additional storage for guests.
+    #    You can specify an array of upto 14 virtual disk sizes (in GB) that you
+    #    would like the provider to create once the guest has been created.  The
+    #    virtual disks will be created and added to the guest, however you must
+    #    provision it.  The disks can be used for lvm, partitioned, raw disk
+    #    for data bases, etc...
+    #esxi.guest_storage = [10,20]
 
     #  OPTIONAL & RISKY.  Specify up to 4 MAC addresses
     #    The default is ovftool to automatically generate a MAC address.
@@ -167,19 +190,6 @@ Vagrant.configure('2') do |config|
     #     compatible with your OS version.
     #    *** Invalid setting could cause 'vagrant up' to fail ***
     #esxi.guest_nic_type = 'e1000'
-
-    #  OPTIONAL. Specify a disk type.
-    #    If unspecified, it will be set to 'thin'.  Otherwise, you can set to
-    #    'thin', 'thick', or 'eagerzeroedthick'
-    #esxi.guest_disk_type = 'thick'
-
-    #  OPTIONAL.  Create additional storage for guests.
-    #    You can specify an array of up to 14 virtual disk sizes (in GB) that you
-    #    would like the provider to create once the guest has been created.  The
-    #    virtual disks will be created and added to the guest, however you must
-    #    provision it.  The disks can be used for lvm, partitioned, raw disk
-    #    for data bases, etc...
-    #esxi.guest_storage = [10,20]
 
     #  OPTIONAL. specify snapshot options.
     #esxi.guest_snapshot_includememory = 'true'
@@ -214,6 +224,13 @@ Vagrant.configure('2') do |config|
     #    importing ovf boxes that generate errors, you may want to enable local_lax
     #    to convert the errors to warning. (then the import could succeed)
     #esxi.local_lax = 'true'
+
+    #  OPTIONAL.  Guest IP Caching
+    #    If unspecified, guest IP caching will be enabled.  This will result in
+    #    faster vagrant command executution.   However, vagrant could get incorrect
+    #    information if an IP changes on the guest.   Set this 'False' to disable
+    #    IP caching.
+    #esxi.local_use_ip_cache = 'False'
 
     #  DANGEROUS!  Allow Overwrite
     #    If unspecified, the default is to produce an error if overwriting
