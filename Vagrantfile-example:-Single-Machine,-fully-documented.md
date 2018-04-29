@@ -111,8 +111,8 @@ Vagrant.configure('2') do |config|
     #    IP addresses.  This specifies which 'ESXi virtual network' is used for
     #    each network interface in your VM.  For most OS's DHCP is the default,
     #    so, you will need a DHCP server for each virtual network.  To set a
-    #    static IP, see above 'config.vm.network'.
-    #esxi.esxi_virtual_network = ['vmnet1','vmnet2','vmnet3','vmnet4']
+    #    static IP for interface 2, 3 or 4. see above 'config.vm.network'.
+    #esxi.esxi_virtual_network = ['VM Network','VM Network 2','VM Network 3','VM Network 4']
 
     #  OPTIONAL.  Specify a Disk Store
     #    If it's not specified, the Default is to use the least used Disk Store.
