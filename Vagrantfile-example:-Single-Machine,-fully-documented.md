@@ -28,7 +28,8 @@ Vagrant.configure('2') do |config|
 
 
   #  Use rsync and NFS synced folders. (or disable them)
-  config.vm.synced_folder('.', '/vagrant', type: 'rsync')
+  #    https://www.vagrantup.com/docs/synced-folders/
+  #config.vm.synced_folder('.', '/vagrant', type: 'rsync')
   config.vm.synced_folder('.', '/vagrant', type: 'nfs', disabled: true)
 
   #  Vagrant can set a static IP for the additional network interfaces.  Use
