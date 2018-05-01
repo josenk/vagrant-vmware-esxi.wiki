@@ -3,7 +3,7 @@
 
 [Disk Store options](https://github.com/josenk/vagrant-vmware-esxi/wiki/Disk-Storage-options)
 
-[Vagrantfile Example: Single machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-examle:-Single-Machine,-fully-documented)
+[Vagrantfile Example: Single machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-example:-Single-Machine,-fully-documented)
 
 [Vagrantfile Example: Multi Machine](https://github.com/josenk/vagrant-vmware-esxi/wiki/Vagrantfile-example:--Multi-machine,-essential-options-only.-(documentation-removed))
 
