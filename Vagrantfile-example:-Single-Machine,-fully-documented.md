@@ -13,13 +13,13 @@ Vagrant.configure('2') do |config|
   #    the system doesn't have the vmware tools installed.
   #
   # Here are some of the MANY examples....
-  config.vm.box = 'generic/centos7'
+  config.vm.box = 'hashicorp/precise64'
+  #config.vm.box = 'generic/centos7'
   #config.vm.box = 'generic/centos6'
   #config.vm.box = 'generic/fedora26'
   #config.vm.box = 'generic/freebsd11'
   #config.vm.box = 'generic/ubuntu1710'
   #config.vm.box = 'generic/debian9'
-  #config.vm.box = 'hashicorp/precise64'
   #config.vm.box = 'steveant/CentOS-7.0-1406-Minimal-x64'
   #config.vm.box = 'geerlingguy/centos7'
   #config.vm.box = 'geerlingguy/ubuntu1604'
