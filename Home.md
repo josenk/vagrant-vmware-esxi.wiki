@@ -16,5 +16,5 @@
 [How to configure a static IP on the primary interface.](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-configure-a-static-IP-on-the-primary-interface)
 
 [How to clone from vm](https://github.com/josenk/vagrant-vmware-esxi/wiki/How-to-clone_from_vm)
-
+***
 
