@@ -15,3 +15,5 @@ You can use each on its own, or combined using spaces.
 or 
     esxi.debug = 'true ip vmx'
 ```
+
+NOTE:  Please don't send me vagrant debug (vagrant up --debug) information unless it's requested.  It usually provides wayyyyy toooo much information and makes it difficult to read what's going on.  Also, It doesn't actually enable the plugin debug information!
